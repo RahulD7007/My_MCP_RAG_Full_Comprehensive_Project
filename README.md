@@ -6,14 +6,14 @@ An end-to-end **Retrieval-Augmented Generation (RAG)** pipeline exposed as a **M
 
 ## Project At a Glance
 
-| Metric | Value | Details |
-| :--- | :--- | :--- |
-| **Package** | `rag-mcp-project` (`v0.1.0`) | Managed via `pyproject.toml` & `uv.lock` (`93` locked packages) |
-| **Source Code** | `312` lines (`176` executable) | Split across 4 modules under `src/` (`7,005` bytes) |
-| **Indexed PDF** | `51` pages (`15,443` words) | `data/GenAI_RAG_Roadmap_Interactive.pdf` (`333.3 KB`) |
-| **Vector Chunks** | `168` chunks | `chunk_size=800`, `overlap=120`, avg `640.0` chars/chunk |
-| **FAISS Index** | `IndexFlatIP` (`384`-dim) | Normalized `float32` embeddings via `all-MiniLM-L6-v2` |
-| **MCP Tool** | `search_rag_documents` | `FastMCP("RAG Knowledge Assistant")` over stdio (`1 <= top_k <= 10`) |
+| Metric                  | Value                              | Details                                                                  |
+| :---------------------- | :--------------------------------- | :----------------------------------------------------------------------- |
+| **Package**       | `rag-mcp-project` (`v0.1.0`)   | Managed via `pyproject.toml` & `uv.lock` (`93` locked packages)    |
+| **Source Code**   | `312` lines (`176` executable) | Split across 4 modules under `src/` (`7,005` bytes)                  |
+| **Indexed PDF**   | `51` pages (`15,443` words)    | `data/GenAI_RAG_Roadmap_Interactive.pdf` (`333.3 KB`)                |
+| **Vector Chunks** | `168` chunks                     | `chunk_size=800`, `overlap=120`, avg `640.0` chars/chunk           |
+| **FAISS Index**   | `IndexFlatIP` (`384`-dim)      | Normalized `float32` embeddings via `all-MiniLM-L6-v2`               |
+| **MCP Tool**      | `search_rag_documents`           | `FastMCP("RAG Knowledge Assistant")` over stdio (`1 <= top_k <= 10`) |
 
 ---
 
@@ -34,24 +34,27 @@ flowchart LR
 ## Visual Project Analytics
 
 ### 1. Module Breakdown & Chunk Length Distribution
+
 ![Python Source Module Breakdown and Chunk Length Distribution](assets/project_overview_bars.svg)
 
 ### 2. Chunks Extracted per PDF Page (Pages 1–51)
+
 ![Chunks Extracted per PDF Page](assets/chunks_per_page_chart.svg)
 
 ### 3. Tracked Artifact & Storage Footprint
+
 ![Tracked Artifact and Storage Footprint](assets/storage_footprint_chart.svg)
 
 ---
 
 ## Module Overview
 
-| File | Total Lines | Code Lines | Key Responsibilities |
-| :--- | :---: | :---: | :--- |
-| [`src/ingestion.py`](src/ingestion.py) | `107` | `58` | `load_pdfs()`, `chunk_documents()`, `main()` — extracts PDF text per page and writes `chunks.json` |
-| [`src/embeddings.py`](src/embeddings.py) | `77` | `45` | `generate_embeddings()` — encodes chunks (`batch_size=16`, L2-normalized) into `faiss.index` + `metadata.json` |
-| [`src/retrieval.py`](src/retrieval.py) | `78` | `40` | `search_documents(query, top_k=3)` — embeds queries and retrieves top matching chunks with similarity scores |
-| [`src/server.py`](src/server.py) | `50` | `33` | `search_rag_documents(query, top_k=3)` — validates inputs and serves formatted search results via `FastMCP` |
+| File                                      | Total Lines | Code Lines | Key Responsibilities                                                                                                    |
+| :---------------------------------------- | :---------: | :--------: | :---------------------------------------------------------------------------------------------------------------------- |
+| [`src/ingestion.py`](src/ingestion.py)   |   `107`   |   `58`   | `load_pdfs()`, `chunk_documents()`, `main()` — extracts PDF text per page and writes `chunks.json`             |
+| [`src/embeddings.py`](src/embeddings.py) |   `77`   |   `45`   | `generate_embeddings()` — encodes chunks (`batch_size=16`, L2-normalized) into `faiss.index` + `metadata.json` |
+| [`src/retrieval.py`](src/retrieval.py)   |   `78`   |   `40`   | `search_documents(query, top_k=3)` — embeds queries and retrieves top matching chunks with similarity scores         |
+| [`src/server.py`](src/server.py)         |   `50`   |   `33`   | `search_rag_documents(query, top_k=3)` — validates inputs and serves formatted search results via `FastMCP`        |
 
 ## Core Dependencies (`pyproject.toml`)
 

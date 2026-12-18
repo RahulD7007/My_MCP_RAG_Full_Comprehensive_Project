@@ -1,0 +1,6 @@
+
+# Local virtual environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.memory/
